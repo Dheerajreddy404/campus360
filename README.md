@@ -2,7 +2,9 @@
 
 ## Introduction
 
-TODO: 
+Navigating inside campus buildings can be confusing, especially when rooms, floors, and directions are not clearly marked. At BTH, many students, staff members, and visitors struggle to locate lecture halls, offices, laboratories, or common facilities on time. To address this challenge, we developed Campus 360, a mobile navigation app that uses a 2D grid-based floor representation to help users understand their position and destination inside campus spaces.
+ Our approach Simplifies indoor navigation by mapping rooms and pathways into a clear, structured grid layout, where each block represents a physical space such as corridors, classrooms, staircases, and entry points. By combining step-by-step movement instructions with this visual grid, users can easily interpret directions without feeling lost or overwhelmed. Whether someone is attending a class, visiting a department, or exploring essential services, the grid system allows them to follow an intuitive route and reach their destination confidently.
+  Campus 360 focuses on clarity, accessibility, and ease of use. The 2D grid model supports both hand-drawn and digitally rendered floor diagrams, allowing users to visualize indoor spaces and navigate smoothly. By providing a friendly and practical solution, Campus 360 enhances the campus experience and helps users move efficiently across BTH buildings with reduced confusion and stress.
 
 TODO: Add one or more screenshots of the app, when you finalized the UI.
 
