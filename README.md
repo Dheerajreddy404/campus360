@@ -62,7 +62,7 @@ The Campus360 app can be packaged and deployed as an Android Package (APK) using
 
 ### Run
 
-TODO: Explain how to run the app on device or emulator.
+To run the Campus360 app on an Android device or emulator, first ensure that Android Studio and the required SDKs are set up properly. For testing on an emulator, a virtual device can be created in the AVD Manager with the desired screen size and Android version. After selecting the emulator as the target and clicking Run in Android Studio, the app launches, displaying the 2D floor grid with the highlighted route. For a physical device, Developer Options and USB Debugging need to be enabled, and the device connected via USB. Android Studio detects the device, and the app can then be installed and launched directly on it. Once running, users can enter start and destination rooms, view the grid layout, follow the highlighted route, and read the step-by-step instructions. The app can also be tested across different screen sizes and orientations to ensure proper display and functionality.
 
 ## License
 
