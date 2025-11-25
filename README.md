@@ -10,7 +10,10 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## Architecture Overview
 
-TODO: Add simple diagram that explains the architecture.
+## System Flow Diagram
+
+![Flowchart](https://raw.githubusercontent.com/bth-dipt-pa1469/h25-team16-campus360/main/flowchart.png)
+
 
 ## User Stories
 
