@@ -12,7 +12,7 @@ TODO: Add one or more screenshots of the app, when you finalized the UI.
 
 ## System Flow Diagram
 
-![Flowchart](https://raw.githubusercontent.com/bth-dipt-pa1469/h25-team16-campus360/main/flowchart.png)
+![Flowchart](https://github.com/bth-dipt-pa1469/h25-team16-campus360/blob/main/flowchart.png?raw=true)
 
 
 ## User Stories
