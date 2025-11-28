@@ -56,7 +56,7 @@ Use
 
 ### Build
 
-The Campus360 app can be packaged and deployed as an Android Package (APK) using standard Android development tools. The process begins with setting up the development environment by installing Android Studio, which includes the Android SDK, build tools, and emulator for testing, ensuring the SDK version is set to API 26 or higher. A new Android project is then created in Android Studio using an appropriate template, such as an Empty Activity, and the app package name, minimum SDK version, and other metadata are defined. The user interface is designed to allow entry of start and destination rooms, and a custom view or canvas is implemented to render the 2D floor grid, highlight predefined routes, and display step-by-step navigation instructions. Floor layouts, predefined routes, and POI information are stored locally or bundled as assets, and methods are implemented to read from local storage and display cached diagrams. Optional external services, such as campus POI updates, can be integrated using REST API calls if needed. The app is tested on an Android emulator or physical device to ensure that routes display correctly, instructions match the grid path, and the app handles different screen sizes and orientations. Once development and testing are complete, the APK is built in Android Studio, which compiles the code, packages resources, and generates a signed or unsigned APK file. The resulting APK can be installed directly on Android devices for testing or distribution, and for official release, it can be signed with a release key and uploaded to the Google Play Store or shared through other distribution methods. By following these steps, the Campus360 app, including its 2D grid navigation and highlighted route features, can be successfully compiled and deployed as a functional APK.
+
 ### Test
 
 ```sh
@@ -65,7 +65,7 @@ The Campus360 app can be packaged and deployed as an Android Package (APK) using
 
 ### Run
 
-To run the Campus360 app on an Android device or emulator, first ensure that Android Studio and the required SDKs are set up properly. For testing on an emulator, a virtual device can be created in the AVD Manager with the desired screen size and Android version. After selecting the emulator as the target and clicking Run in Android Studio, the app launches, displaying the 2D floor grid with the highlighted route. For a physical device, Developer Options and USB Debugging need to be enabled, and the device connected via USB. Android Studio detects the device, and the app can then be installed and launched directly on it. Once running, users can enter start and destination rooms, view the grid layout, follow the highlighted route, and read the step-by-step instructions. The app can also be tested across different screen sizes and orientations to ensure proper display and functionality.
+
 
 ## License
 
