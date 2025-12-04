@@ -1,5 +1,7 @@
 # Campus360
 
+[![Android CI](https://github.com/bth-dipt-pa1469/h25-team16-campus360/actions/workflows/android.yml/badge.svg)](https://github.com/bth-dipt-pa1469/h25-team16-campus360/actions/workflows/android.yml)
+
 ## Introduction
 
 Navigating inside campus buildings can be confusing, especially when rooms, floors, and directions are not clearly marked. At BTH, many students, staff members, and visitors struggle to locate lecture halls, offices, laboratories, or common facilities on time. To address this challenge, we developed Campus 360, a mobile navigation app that uses a 2D grid-based floor representation to help users understand their position and destination inside campus spaces.
