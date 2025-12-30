@@ -1,41 +1,34 @@
 package com.example.campus360.data
 
 import com.example.campus360.model.Location
-import com.example.campus360.model.Route
 
 object InstructionTextHelper {
 
     fun buildInstructions(
         from: Location?,
-        to: Location?,
-        currentFloor: Int,
-        route: Route
+        to: Location?
     ): List<String> {
 
         if (from == null || to == null) {
             return listOf("Invalid start or destination.")
         }
 
-        //  Different floor case
-        if (from.floor != to.floor) {
-            return listOf(
-                "You are currently on Floor ${from.floor}.",
-                "${to.displayName} is located on Floor ${to.floor}.",
-                "Please take the stairs or lift to Floor ${to.floor}."
+        return if (from.floor == to.floor) {
+            listOf(
+                "You are currently at ${from.displayName} on Floor ${from.floor}.",
+                "Follow the highlighted path.",
+                "You have reached ${to.displayName}."
+            )
+        } else {
+            listOf(
+                "You are currently at ${from.displayName} on Floor ${from.floor}.",
+                "Follow the path to the stairs.",
+                if (to.floor > from.floor)
+                    "Take the stairs up to Floor ${to.floor}."
+                else
+                    "Take the stairs down to Floor ${to.floor}.",
+                "Continue navigation on Floor ${to.floor} to reach ${to.displayName}."
             )
         }
-
-        //  Same floor but no path
-        if (route.path.isEmpty()) {
-            return listOf("No route found on this floor.")
-        }
-
-        //  Normal navigation case
-        return listOf(
-            "Start from ${from.displayName}.",
-            "Follow the highlighted path on the map.",
-            "Total steps: ${route.path.size}.",
-            "You have reached ${to.displayName}."
-        )
     }
 }
