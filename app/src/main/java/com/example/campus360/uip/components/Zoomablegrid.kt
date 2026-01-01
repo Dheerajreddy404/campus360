@@ -3,51 +3,41 @@ package com.example.campus360.uip.components
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.graphics.Color
-import kotlin.math.max
-import kotlin.math.min
 
-/**
- * ZoomableGrid wraps GridView and provides pinch-to-zoom and pan support.
- *
- * Forwards `pois` to GridView so markers work.
- */
 @Composable
 fun ZoomableGrid(
     grid: Array<IntArray>,
-    path: List<Pair<Int, Int>> = emptyList(),
-    start: Pair<Int, Int>? = null,
-    end: Pair<Int, Int>? = null,
-    labels: Map<Pair<Int, Int>, String> = emptyMap(),
-    pois: Map<Pair<Int, Int>, Pair<String, Color>> = emptyMap(), // <-- new param
+    path: List<Pair<Int, Int>>,
+    start: Pair<Int, Int>?,
+    end: Pair<Int, Int>?,
+    labels: Map<Pair<Int, Int>, String>,
     modifier: Modifier = Modifier,
     minScale: Float = 0.6f,
-    maxScale: Float = 3.0f,
-    initialScale: Float = 1.0f
+    maxScale: Float = 3f,
+    initialScale: Float = 1f
 ) {
     var scale by remember { mutableStateOf(initialScale) }
     var offsetX by remember { mutableStateOf(0f) }
     var offsetY by remember { mutableStateOf(0f) }
 
-    var containerSize by remember { mutableStateOf(IntSize(0, 0)) }
+    var containerSize by remember { mutableStateOf(IntSize.Zero) }
 
     Box(
         modifier = modifier
             .onSizeChanged { containerSize = it }
             .pointerInput(Unit) {
                 detectTransformGestures { _, pan, zoom, _ ->
-                    val newScale = (scale * zoom).coerceIn(minScale, maxScale)
-                    scale = newScale
+                    scale = (scale * zoom).coerceIn(minScale, maxScale)
                     offsetX += pan.x
                     offsetY += pan.y
                 }
@@ -55,23 +45,21 @@ fun ZoomableGrid(
     ) {
         Box(
             modifier = Modifier
-                .align(Alignment.Center)
                 .graphicsLayer {
                     scaleX = scale
                     scaleY = scale
                     translationX = offsetX
                     translationY = offsetY
                 }
-                .fillMaxSize()
+                .align(Alignment.Center)
         ) {
-            // forward pois to GridView
+            // 🔑 THIS IS THE IMPORTANT PART
             GridView(
                 grid = grid,
-                path = path,
+                path = path,       // ✅ PATH PASSED CORRECTLY
                 start = start,
                 end = end,
-                labels = labels,
-                modifier = Modifier.fillMaxSize()
+                labels = labels
             )
         }
 
@@ -83,22 +71,18 @@ fun ZoomableGrid(
         ) {
             FloatingActionButton(onClick = {
                 scale = (scale * 1.25f).coerceAtMost(maxScale)
-            }) {
-                androidx.compose.material3.Text("+")
-            }
+            }) { Text("+") }
 
             FloatingActionButton(onClick = {
                 scale = (scale / 1.25f).coerceAtLeast(minScale)
-            }) {
-                androidx.compose.material3.Text("−")
-            }
+            }) { Text("−") }
 
             FloatingActionButton(onClick = {
                 scale = initialScale
                 offsetX = 0f
                 offsetY = 0f
             }, containerColor = Color.DarkGray) {
-                androidx.compose.material3.Text("⟳")
+                Text("⟳")
             }
         }
     }
