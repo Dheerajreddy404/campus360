@@ -56,7 +56,7 @@ You can also build the debug APK using the command line:
 
 ```bash
 ./gradlew assembleDebug
-
+```
 
 ### Test
 
