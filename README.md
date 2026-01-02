@@ -51,7 +51,12 @@ Use
 
 ### Build
 
-TODO: Explain how the whole app can be build as an APK.
+To build the Campus 360 application, open the project in Android Studio and allow Gradle to sync.  
+You can also build the debug APK using the command line:
+
+```bash
+./gradlew assembleDebug
+
 
 ### Test
 
@@ -61,8 +66,13 @@ TODO: Explain how the whole app can be build as an APK.
 
 ### Run
 
-TODO: Explain how to run the app on device or emulator.
+
+To run the application, open the project in Android Studio, select an emulator or connect a physical Android device (Android 8.0 or higher), and click the Run button.  
+The app will launch and display the Campus 360 splash screen followed by the main menu.
 
 ## License
 
-TODO: Add license and copyright notice. If you are not sure which license you should chose, have a look at [Choose a License](https://choosealicense.com).
+This project is licensed under the MIT License.
+
+© 2026 Campus360 Team16  
+Developed by Vyshnavi Rami, Dheeraj and Sameera
