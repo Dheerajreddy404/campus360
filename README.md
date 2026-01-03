@@ -16,7 +16,7 @@ Navigating inside campus buildings can be confusing, especially when rooms, floo
 
 ## Architecture Overview
 
-
+![Architechture](Images/architechture360.png)
 
 ## User Stories
 
