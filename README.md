@@ -18,6 +18,10 @@ Navigating inside campus buildings can be confusing, especially when rooms, floo
 
 ![Architechture](Images/architechture360.png)
 
+## Context Diagram
+
+![ContextDiagram](Images/Contextdiagram.png)
+
 ## User Stories
 
 | **#** | **As a <type of user>** | **I want/need to <perform a task>**                        | **so that <achieve some goal>**          | **Acceptance Criteria**                                                                                      |
