@@ -28,7 +28,7 @@ object CampusMapData {
     // -------------------------------
     private val floor1: Array<IntArray> = arrayOf(
         // Row 0
-        intArrayOf(0, 0, 0, 0, 1, 1, 0),
+        intArrayOf(0, 0, 0, 0, 1, 0, 0),
         // Row 1
         intArrayOf(0, 0, 0, 0, 0, 0, 0),
         // Row 2
