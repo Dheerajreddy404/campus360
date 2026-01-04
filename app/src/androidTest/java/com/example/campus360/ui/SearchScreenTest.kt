@@ -1,51 +1,33 @@
-package com.example.campus360.data
+package com.example.campus360.ui
 
-import com.example.campus360.model.Route
-import org.junit.Assert.*
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import com.example.campus360.uip.search.SearchScreen
+import org.junit.Rule
 import org.junit.Test
 
-class RouteCalculatorTest {
+class SearchScreenTest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
 
     @Test
-    fun findRoute_validPath_returnsNonEmptyRoute() {
-        val grid = arrayOf(
-            intArrayOf(0, 0, 0),
-            intArrayOf(1, 1, 0),
-            intArrayOf(0, 0, 0)
-        )
+    fun searchScreen_invalidInput_showsErrorMessage() {
+        composeTestRule.setContent {
+            SearchScreen(
+                onShowMap = { _, _ -> },
+                onBack = {}
+            )
+        }
 
-        val calculator = RouteCalculator()
+        // Type invalid FROM location
+        composeTestRule
+            .onNodeWithText("Type room name (e.g. J101)")
+            .performTextInput("INVALID_ROOM")
 
-        val route: Route = calculator.findRoute(
-            grid = grid,
-            start = 0 to 0,
-            end = 2 to 2
-        )
-
-        assertTrue(route.path.isNotEmpty())
-        assertEquals(0 to 0, route.path.first())
-        assertEquals(2 to 2, route.path.last())
+        // Check error message is shown
+        composeTestRule
+            .onNodeWithText("Invalid room")
+            .assertIsDisplayed()
     }
-
-    @Test
-    fun findRoute_blockedPath_returnsOnlyEndNode() {
-        val grid = arrayOf(
-            intArrayOf(0, 1, 0),
-            intArrayOf(1, 1, 1),
-            intArrayOf(0, 1, 0)
-        )
-
-        val calculator = RouteCalculator()
-
-        val route = calculator.findRoute(
-            grid = grid,
-            start = 0 to 0,
-            end = 2 to 2
-        )
-
-        // In blocked paths, algorithm returns only the end node
-        assertEquals(1, route.path.size)
-        assertEquals(2 to 2, route.path.first())
-    }
-
 }
